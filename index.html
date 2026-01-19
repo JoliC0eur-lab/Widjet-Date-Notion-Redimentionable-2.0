@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Carte romantique</title>
+
+<style>
+@font-face {
+    font-family: 'Brusher';
+    src: url('Brusher.ttf') format('truetype');
+}
+
+/* IMPORTANT POUR NOTION */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    background: transparent;
+}
+
+/* Wrapper adaptatif */
+.wrapper {
+    display: inline-block;
+    width: 100%;
+}
+
+/* Carte */
+.card {
+    background-color: #fff0f7;
+    border: 6px solid #c2185b;
+    border-radius: 25px;
+    padding: 40px 60px;
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+
+    animation: fadeIn 1.5s ease;
+    font-family: 'Brusher', 'Brush Script MT', cursive;
+
+    box-sizing: border-box;
+
+    /* SCALE AUTO selon largeur */
+    transform-origin: top center;
+}
+
+/* Texte */
+.greeting {
+    font-size: clamp(32px, 5vw, 64px);
+    color: #8b004b;
+    margin-bottom: 10px;
+}
+
+.date {
+    font-size: clamp(22px, 3.5vw, 42px);
+    color: #b0125b;
+    margin-bottom: 5px;
+}
+
+.time {
+    font-size: clamp(20px, 3vw, 36px);
+    color: #7a003c;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    font-size: clamp(28px, 4vw, 46px);
+    color: #c2185b;
+    animation: heartbeat 1.5s infinite;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: clamp(16px, 2.5vw, 26px);
+    color: #7a003c;
+}
+
+/* Animations */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="card">
+        <div class="greeting" id="greeting"></div>
+        <div class="date" id="date"></div>
+        <div class="time" id="time"></div>
+        <div class="heart">♥</div>
+        <div class="footer">Une douce pensée pour aujourd’hui</div>
+    </div>
+</div>
+
+<script>
+const weekdays = [
+    "Dimanche","Lundi","Mardi","Mercredi",
+    "Jeudi","Vendredi","Samedi"
+];
+
+function updateDateTime() {
+    const now = new Date();
+
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+
+    const greeting =
+        now.getHours() < 12 ? "Bon matin" :
+        now.getHours() < 18 ? "Bonjour" : "Bonsoir";
+
+    document.getElementById("greeting").textContent = greeting;
+    document.getElementById("date").textContent =
+        `${weekdays[now.getDay()]} ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    document.getElementById("time").textContent = `${h}:${m}:${s}`;
+}
+
+updateDateTime();
+setInterval(updateDateTime, 1000);
+</script>
+
+</body>
+</html>
